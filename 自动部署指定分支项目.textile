@@ -1,0 +1,21 @@
+1. linux命令找到hooks文件:git/gogs-repositories(用户组)/suren(目标用户，创建该仓库的用户)/springerp.git(仓库名)/hooks(hooks文件)
+2. 查询hooks文件:ls
+3. 打开要使用的目标hooks:vim post-receive
+4. 编写内容：# !/bin/bash
+	   if ! [-t 0]; then
+	    fi
+	   IFS='/'read -ra REF <<< "${ref[2]}"
+	   branch="${ref[2]}"
+	   if ["test"=="$branch"];then
+	   pkill python3
+	   cd /
+	   cd home
+	   mkdir test
+	   ls
+	   cd test
+	   rm -rf springERP
+	   git clone -b test url
+	   cd springERP
+	   nohup python3 run.py 9999 > /nohup.out >2 &1 &
+	   fi
+5.保存post-receive:按esc,输入：wq!,保存并退出
